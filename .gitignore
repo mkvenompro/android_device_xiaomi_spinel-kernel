@@ -4,3 +4,9 @@ modules.load.recovery
 Image.gz
 dtbo.img
 dtb.img
+
+# CI work dirs
+dump/
+boot_out/
+vb_out/
+mkbootimg/

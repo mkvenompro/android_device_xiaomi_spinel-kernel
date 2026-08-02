@@ -106,7 +106,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -f Image.gz dtbo.img dtb.img \
+            modules.load modules.load.recovery modules.load.vendor_ramdisk \
+            modules_dlkm modules_ramdisk
           git diff --cached --quiet || git commit -m "Extract prebuilt kernel from OS2.0.212.0.VPGMIXM dump"
           git push origin HEAD:${{ github.ref_name }}
 
