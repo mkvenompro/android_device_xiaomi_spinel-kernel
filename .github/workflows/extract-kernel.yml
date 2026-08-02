@@ -29,11 +29,13 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Install tools
+      - name: Install unpack_bootimg (AOSP mkbootimg)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-pip
-          pip install mkbootimg
+          git clone --depth 1 \
+            https://android.googlesource.com/platform/system/tools/mkbootimg \
+            mkbootimg
+          PYTHONPATH=$GITHUB_WORKSPACE/mkbootimg \
+            python3 mkbootimg/unpack_bootimg.py --help | head -n 5
 
       - name: Download dump
         run: |
@@ -49,7 +51,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p boot_out
-          unpack_bootimg --boot_img dump/boot.img --out boot_out
+          PYTHONPATH=$GITHUB_WORKSPACE/mkbootimg \
+            python3 mkbootimg/unpack_bootimg.py --boot_img dump/boot.img --out boot_out
           ls -la boot_out
           if gzip -t boot_out/kernel 2>/dev/null; then
             cp boot_out/kernel Image.gz
@@ -63,7 +66,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p vb_out
-          unpack_bootimg --boot_img dump/vendor_boot.img --out vb_out
+          PYTHONPATH=$GITHUB_WORKSPACE/mkbootimg \
+            python3 mkbootimg/unpack_bootimg.py --boot_img dump/vendor_boot.img --out vb_out
           echo "--- vendor_boot unpacked ---"
           ls -la vb_out
           if [ -f vb_out/dtb ]; then
