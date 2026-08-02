@@ -1,0 +1,5 @@
+*.ko
+modules.load
+modules.load.recovery
+Image.gz
+dtbo.img
